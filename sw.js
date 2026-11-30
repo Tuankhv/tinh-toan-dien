@@ -1,6 +1,6 @@
 /* Service worker: lưu toàn bộ app vào máy để dùng offline.
    Khi sửa app, đổi VERSION để điện thoại tải bản mới. */
-const VERSION='ttd-c380c11d';
+const VERSION='ttd-c380c11d-2';
 const FILES=[
  "./",
  "index.html",
@@ -40,7 +40,7 @@ self.addEventListener('fetch',e=>{
   const r=e.request; if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;
   if(r.mode==='navigate'){
     // Trang chính: lấy mạng nếu có (để nhận bản mới), mất mạng thì dùng bản đã lưu
-    e.respondWith(fetch(r).then(res=>{const cp=res.clone();caches.open(VERSION).then(c=>c.put('index.html',cp));return res}).catch(()=>caches.match('index.html',{ignoreSearch:true})));
+    e.respondWith(fetch(r,{cache:'no-cache'}).then(res=>{const cp=res.clone();caches.open(VERSION).then(c=>c.put('index.html',cp));return res}).catch(()=>caches.match('index.html',{ignoreSearch:true})));
     return;
   }
   e.respondWith(caches.match(r,{ignoreSearch:true}).then(hit=>hit||fetch(r).then(res=>{if(res.ok){const cp=res.clone();caches.open(VERSION).then(c=>c.put(r,cp))}return res})));
