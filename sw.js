@@ -1,6 +1,6 @@
 /* Service worker: lưu toàn bộ app vào máy để dùng offline.
    Khi sửa app, đổi VERSION để điện thoại tải bản mới. */
-const VERSION='ttd-5abd5210';
+const VERSION='ttd-c380c11d';
 const FILES=[
  "./",
  "index.html",
